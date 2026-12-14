@@ -1,0 +1,17 @@
+{
+  "name": "prof-dr-dipannita-mondal-portfolio",
+  "version": "1.0.0",
+  "description": "Academic, Research & Leadership Portfolio of Prof. (Dr.) Dipannita Mondal — Professor & HOD (AI-DS & ML), IQAC Director, International Postdoctoral Researcher & Adjunct Research Faculty",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "portfolio",
+    "education",
+    "institutional",
+    "principal"
+  ],
+  "author": "",
+  "license": "ISC"
+}
