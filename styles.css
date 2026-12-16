@@ -51,7 +51,15 @@ html {
 }
 
 body.multicolour-dark-theme {
-  background-color: var(--bg-primary);
+  background-color: #050813;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 10% 15%, rgba(59, 130, 246, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 90% 35%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 65%, rgba(168, 85, 247, 0.09) 0%, transparent 50%),
+    radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.12) 0%, transparent 45%);
+  background-size: 36px 36px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.65;
@@ -219,10 +227,9 @@ ul {
   padding: 2.75rem 1.5rem;
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 22%, rgba(37, 99, 235, 0.28), transparent 48%),
-    radial-gradient(circle at 88% 25%, rgba(124, 58, 237, 0.22), transparent 50%),
-    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 50%),
-    linear-gradient(135deg, #071128 0%, #09132c 45%, #120d2b 100%);
+    radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 90% 70%, rgba(147, 51, 234, 0.14) 0%, transparent 45%),
+    #050813;
 }
 
 .hero-section::after {
@@ -1178,4 +1185,404 @@ section {
 .letter-parchment-card {
     padding: 1.75rem;
   }
+}
+
+
+/* ==========================================================================
+   Dynamics & Animations
+   ========================================================================== */
+@keyframes floatPortrait {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulseHalo {
+  0%, 100% {
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 25px rgba(59, 130, 246, 0.18);
+  }
+  50% {
+    box-shadow: 0 35px 80px rgba(0, 0, 0, 0.75), 0 0 42px rgba(245, 158, 11, 0.28);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portrait-royal-frame {
+  animation: floatPortrait 6s ease-in-out infinite, pulseHalo 5s ease-in-out infinite;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.hero-text-column > * {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-text-column > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-text-column > *:nth-child(2) { animation-delay: 0.15s; }
+.hero-text-column > *:nth-child(3) { animation-delay: 0.25s; }
+.hero-text-column > *:nth-child(4) { animation-delay: 0.35s; }
+.hero-text-column > *:nth-child(5) { animation-delay: 0.45s; }
+.hero-text-column > *:nth-child(6) { animation-delay: 0.55s; }
+
+/* Scroll-Reveal Elements */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Book Explorer Smooth Switch */
+.book-display-stage {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.book-display-stage.is-switching {
+  opacity: 0.35;
+  transform: translateY(6px);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .portrait-royal-frame,
+  .hero-text-column > * {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   Dynamic Text Animations & Shimmer
+   ========================================================================== */
+@keyframes textShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-line {
+  opacity: 0;
+  animation: heroLineReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-line:nth-child(1) { animation-delay: 0.1s; }
+.hero-line:nth-child(2) { animation-delay: 0.28s; }
+.hero-line:nth-child(3) { animation-delay: 0.46s; }
+
+.hl-gold,
+.hl-emerald,
+.hl-blue,
+.text-gradient-gold,
+.text-gradient-emerald,
+.text-gradient-rose,
+.text-gradient-amber {
+  background-size: 200% auto;
+  animation: textShimmer 5s ease-in-out infinite;
+}
+
+.hl-gold {
+  background: linear-gradient(90deg, #fde68a, #f59e0b, #fbbf24, #fde68a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hl-emerald {
+  background: linear-gradient(90deg, #6ee7b7, #10b981, #34d399, #6ee7b7);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hl-blue {
+  background: linear-gradient(90deg, #93c5fd, #3b82f6, #60a5fa, #93c5fd);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line,
+  .hl-gold,
+  .hl-emerald,
+  .hl-blue,
+  .text-gradient-gold,
+  .text-gradient-emerald,
+  .text-gradient-rose,
+  .text-gradient-amber {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes heroLinePulse {
+  0%, 100% {
+    transform: translateX(0px);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    transform: translateX(6px);
+    text-shadow: 0 0 18px rgba(147, 197, 253, 0.22);
+  }
+}
+
+.hero-line {
+  animation:
+    heroLineReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    heroLinePulse 5s ease-in-out infinite;
+}
+
+.hero-line:nth-child(1) { animation-delay: 0.1s, 0.9s; }
+.hero-line:nth-child(2) { animation-delay: 0.28s, 1.5s; }
+.hero-line:nth-child(3) { animation-delay: 0.46s, 2.1s; }
+
+@keyframes colourFlow {
+  0% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: hue-rotate(18deg);
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+  }
+}
+
+.hl-gold,
+.hl-emerald,
+.hl-blue {
+  background-size: 300% 300%;
+  animation: colourFlow 6s ease-in-out infinite;
+}
+
+.hero-section::after {
+  background-size: 200% 100%;
+  animation: textShimmer 6s linear infinite;
+}
+
+
+/* ==========================================================================
+   Premium Academic Animation Upgrades
+   ========================================================================== */
+
+/* 1. Compact Glassmorphic Navbar on Scroll */
+.executive-header {
+  transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.executive-header.is-scrolled .header-inner {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.executive-header.is-scrolled {
+  background: rgba(5, 8, 19, 0.94);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 2. Rotating Golden Border & Occasional Light Sweep on Portrait */
+.portrait-royal-frame {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.portrait-royal-frame::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(251, 191, 36, 0.75) 60deg,
+    rgba(59, 130, 246, 0.45) 140deg,
+    transparent 200deg,
+    rgba(245, 158, 11, 0.65) 280deg,
+    transparent 360deg
+  );
+  animation: rotateGoldBorder 10s linear infinite;
+  z-index: -1;
+}
+
+@keyframes rotateGoldBorder {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.portrait-inner-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-inner-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 100%
+  );
+  animation: portraitLightSweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes portraitLightSweep {
+  0%, 75% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+/* 3. Moving Arrow & Scale on Primary CTA */
+.btn-sovereign-primary .btn-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.btn-sovereign-primary:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+.btn-sovereign-primary:hover,
+.btn-sovereign-outline:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* 4. Subtle 3D Hover on Research Cards & Golden Shine on Award Cards */
+.tablet-card,
+.laurel-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.tablet-card:hover {
+  transform: perspective(800px) translateY(-6px) rotateX(2deg);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55);
+}
+
+.laurel-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(251, 191, 36, 0.12) 50%,
+    transparent 100%
+  );
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.laurel-card:hover::after {
+  left: 140%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-royal-frame::before,
+  .portrait-inner-card::after {
+    animation: none !important;
+  }
+  .tablet-card:hover,
+  .btn-sovereign-primary:hover,
+  .btn-sovereign-outline:hover {
+    transform: none !important;
+  }
+}
+
+/* Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(15, 23, 42, 0.88);
+  color: #fde68a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.25s ease;
+  z-index: 950;
+}
+
+.back-to-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+  color: #090d16;
+  transform: translateY(-3px);
 }

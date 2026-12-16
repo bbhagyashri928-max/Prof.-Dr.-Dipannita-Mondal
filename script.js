@@ -648,3 +648,122 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+
+// ==========================================================================
+// Dynamic Animations: Scroll Reveal, Hero Counters & 3D Portrait Tilt
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Scroll-Reveal Observer for Sections, Cards & Timeline
+  const revealTargets = document.querySelectorAll(
+    '.section-header-block, .bento-card, .tablet-card, .book-explorer-panel, .timeline-entry, .laurel-card, .letter-parchment-card'
+  );
+
+  revealTargets.forEach((el, index) => {
+    el.classList.add('reveal-on-scroll');
+    el.style.transitionDelay = `${(index % 4) * 80}ms`;
+  });
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealTargets.forEach(el => revealObserver.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // 2. Animated Hero Metric Counters
+  const metricValues = document.querySelectorAll('.hero-metrics-grid .metric-value');
+  metricValues.forEach(el => {
+    const rawText = el.textContent.trim();
+    const numericMatch = rawText.match(/^([\d.]+)(\+?)$/);
+    if (!numericMatch) return;
+
+    const target = parseFloat(numericMatch[1]);
+    const suffix = numericMatch[2] || '';
+    const isDecimal = rawText.includes('.');
+    const duration = 1200;
+    const startTime = performance.now();
+
+    const step = now => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = rawText;
+      }
+    };
+
+    requestAnimationFrame(step);
+  });
+
+  // 3. Subtle 3D Tilt on Portrait Frame
+  const portraitFrame = document.querySelector('.portrait-royal-frame');
+  if (portraitFrame && window.matchMedia('(pointer: fine)').matches) {
+    portraitFrame.addEventListener('mousemove', e => {
+      const rect = portraitFrame.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      portraitFrame.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+
+    portraitFrame.addEventListener('mouseleave', () => {
+      portraitFrame.style.transform = '';
+    });
+  }
+});
+
+
+// ==========================================================================
+// Premium Upgrade: Compact Navbar on Scroll & Subtle Starfield Parallax
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.getElementById('header');
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Subtle mouse-based parallax on hero starfield
+  const starfield = document.getElementById('cosmicStarfield');
+  if (starfield && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 14;
+      const y = (e.clientY / window.innerHeight - 0.5) * 14;
+      starfield.style.transform = `translate3d(${-x}px, ${-y}px, 0)`;
+    }, { passive: true });
+  }
+});
+
+// Back to Top Button
+document.addEventListener('DOMContentLoaded', () => {
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  if (!backToTopBtn) return;
+
+  const toggleBackToTop = () => {
+    backToTopBtn.classList.toggle('visible', window.scrollY > 400);
+  };
+
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
