@@ -569,6 +569,44 @@
   <!-- Back to Top Button -->
   <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top" title="Back to top">&uarr;</button>
 
+  <!-- AI Academic Assistant Chatbot -->
+  <div class="ai-chatbot-container" id="aiChatbot">
+    <button type="button" class="ai-chat-toggle" id="aiChatToggle" aria-label="Open AI Academic Assistant" title="Ask Dr. Mondal AI Assistant">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+        <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+      </svg>
+    </button>
+
+    <div class="ai-chat-window" id="aiChatWindow" aria-hidden="true">
+      <div class="ai-chat-header">
+        <div>
+          <div class="ai-chat-title">Dr. Mondal AI Assistant</div>
+          <div class="ai-chat-status">Academic, Research &amp; Career Guide</div>
+        </div>
+        <button type="button" class="ai-chat-close" id="aiChatClose" aria-label="Close chat">&times;</button>
+      </div>
+
+      <div class="ai-chat-messages" id="aiChatMessages">
+        <div class="ai-msg ai-msg-bot">
+          Hello! I am the AI Assistant for <strong>Prof. (Dr.) Dipannita Mondal</strong>. Ask me about her research in AI &amp; Brain Mapping, publications, patents, conferences, awards, or Ph.D./Postdoc supervision.
+        </div>
+      </div>
+
+      <div class="ai-chat-chips" id="aiChatChips">
+        <button type="button" class="ai-chip" data-q="What is her research area?">Research &amp; BCI</button>
+        <button type="button" class="ai-chip" data-q="Tell me about her publications and patents">Publications &amp; Patents</button>
+        <button type="button" class="ai-chip" data-q="What awards has she won?">Awards</button>
+        <button type="button" class="ai-chip" data-q="How can I contact her?">Contact</button>
+      </div>
+
+      <form class="ai-chat-input-row" id="aiChatForm">
+        <input type="text" id="aiChatInput" placeholder="Ask a question..." autocomplete="off" required>
+        <button type="submit" aria-label="Send message">&rarr;</button>
+      </form>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

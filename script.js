@@ -767,3 +767,179 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
+
+// ==========================================================================
+// AI Academic Assistant Chatbot
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('aiChatToggle');
+  const chatWindow = document.getElementById('aiChatWindow');
+  const closeBtn = document.getElementById('aiChatClose');
+  const chatForm = document.getElementById('aiChatForm');
+  const chatInput = document.getElementById('aiChatInput');
+  const chatMessages = document.getElementById('aiChatMessages');
+  const chips = document.querySelectorAll('.ai-chip');
+
+  if (!toggleBtn || !chatWindow || !chatForm || !chatInput || !chatMessages) return;
+
+  const knowledgeBase = [
+    {
+      keys: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'namaste'],
+      reply: 'Hello! I am the AI Assistant for Prof. (Dr.) Dipannita Mondal. You can ask me anything about her academic profile, research, publications, patents, conferences, awards, teaching, or contact details.'
+    },
+    {
+      keys: ['who is', 'about', 'profile', 'dipannita', 'mondal', 'name', 'designation', 'current', 'role', 'hod', 'iqac', 'dypcoei', 'college', 'pune'],
+      reply: 'Prof. (Dr.) Dipannita Mondal is Professor & Head (AI, Data Science & Machine Learning), IQAC Director, Institute Autonomous Coordinator, Chairman – Board of Studies (AI & DS / AI & ML), and Governing Body Member at Dr. D. Y. Patil College of Engineering & Innovation (DYPCOEI), Pune, as well as Adjunct Research Faculty at an International University.'
+    },
+    {
+      keys: ['experience', 'years', 'career', 'wipro', 'sinhgad', 'sits', 'timeline', 'history', 'background'],
+      reply: 'She has 18.9+ years of combined academic, research, and industry experience (12 years SPPU UGC-approved): Software Engineer at Wipro Technologies (2007–2009), Assistant Professor at Sinhgad Institute of Technology, Pune (2009–2021), HOD First Year Engineering at DYPCOEI (2022–2024), and Professor & HOD (AI-DS & ML) & IQAC Director at DYPCOEI (2022–Present).'
+    },
+    {
+      keys: ['research', 'bci', 'brain', 'ai', 'ml', 'iot', 'vlsi', 'cyber', 'interest', 'domain', 'eeg', 'neural', 'healthcare'],
+      reply: 'Her interdisciplinary research spans AI-Driven Brain Mapping, Brain-Computer Interfaces (BCI), Brain-to-Brain Communication, EEG Signal Analysis, Machine Learning in Healthcare (breast cancer, ovarian disease, TB detection), IoT & Embedded Systems, RTOS, VLSI, and Cybersecurity & Cryptography.'
+    },
+    {
+      keys: ['publication', 'paper', 'journal', 'scopus', 'wos', 'scholar', 'book', 'textbook', 'flipkart', 'patent', 'copyright'],
+      reply: 'She has 78+ International Journal publications (18 Scopus Indexed, 3 WoS Indexed), 88+ Conferences, 20+ Patents & Copyrights, and authored national-level textbooks on Data Structures, OOP, Mechatronics, and Embedded Systems (Everest Publication, available on Flipkart).'
+    },
+    {
+      keys: ['award', 'honour', 'laurel', 'scholarship', 'sih', 'cisco', 'natcon', 'bep', 'conclave', 'prize'],
+      reply: 'Her major honours include the Education Leadership Conclave HOD Award (Aug 2026), Platinum Sustainable Campus Partner (BEP 2026), Outstanding Leadership in Higher Education (May 2026), 5th IEEE ICBDS 2026 Session Chair, 81st NATCON 2026 Invited Speaker & Elsevier Guest Editor, International Ph.D. Scholarship (~₹12 Lakhs), Cisco CCNA Felicitation, and Smart India Hackathon SPOC & ₹1 Lakh Winner Mentor.'
+    },
+    {
+      keys: ['conference', 'session chair', 'general chair', 'ai4sd', 'icetci', 'icsaiem', 'ai4greenworld', 'springer', 'reviewer'],
+      reply: 'She has participated in 44+ International Conferences, serves as MDPI/Scopus Reviewer (Indian Journal of Tuberculosis), General Chair of ICSAIEM 2026 (DYPCOEI Pune), and Session Chair at AI4SD 2026 (Bali, Indonesia), 5th IEEE ICBDS 2026, ICETCI-2026, and AI4GreenWorld 2026.'
+    },
+    {
+      keys: ['education', 'phd', 'postdoc', 'degree', 'qualification', 'student', 'supervis', 'guide', 'me', 'be', 'sppu'],
+      reply: 'She completed her Postdoctoral Research in AI-Driven Brain Mapping (Feb 2026) and Ph.D. in Brain-to-Brain Communication using AI (Aug 2024) at Lincoln University College, Malaysia, plus M.E. (VLSI & Embedded Systems, 2013) and B.E. (E&TC, 2007) with First Class with Distinction from SPPU. She is currently guiding 2 Ph.D. and 2 Postdoctoral students.'
+    },
+    {
+      keys: ['certification', 'membership', 'ieee', 'iste', 'iete', 'aws', 'ccna', 's4ds'],
+      reply: 'She is a CISCO CCNA Certified Instructor, AWS Instructor, and active member of IEEE (AM-102336256), ISTE (LM141627), IETE (AM-222273), and S4DS & BRAIN Student Chapters.'
+    },
+    {
+      keys: ['contact', 'email', 'phone', 'mobile', 'call', 'linkedin', 'address', 'reach', 'meet'],
+      reply: 'You can contact Prof. (Dr.) Dipannita Mondal at ddmondal2684@gmail.com or +91 93732 19187, or connect via her LinkedIn Profile and DYPCOEI HOD Desk.'
+    },
+    {
+      keys: ['thank', 'thanks', 'bye', 'goodbye'],
+      reply: 'You are welcome! Feel free to ask anytime if you need more details about Prof. (Dr.) Dipannita Mondal.'
+    }
+  ];
+
+  const appendMessage = (text, isUser) => {
+    const div = document.createElement('div');
+    div.className = `ai-msg ${isUser ? 'ai-msg-user' : 'ai-msg-bot'}`;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  };
+
+  const getReply = query => {
+    const q = query.toLowerCase();
+    let bestMatch = null;
+    let bestScore = 0;
+
+    for (const item of knowledgeBase) {
+      const score = item.keys.reduce((acc, k) => acc + (q.includes(k) ? 1 : 0), 0);
+      if (score > bestScore) {
+        bestScore = score;
+        bestMatch = item.reply;
+      }
+    }
+
+    if (bestMatch) return bestMatch;
+    return 'Prof. (Dr.) Dipannita Mondal is Professor & HOD (AI-DS & ML) and IQAC Director at DYPCOEI Pune with 18.9+ years of experience, 78+ papers, and 20+ patents. You can ask me about her education, research, publications, patents, conferences, awards, certifications, or contact details!';
+  };
+
+  // Optional: Set your free Groq API key here or in localStorage ('groq_api_key')
+  const GROQ_API_KEY = localStorage.getItem('groq_api_key') || '';
+  const SYSTEM_PROMPT = 'You are the AI Academic Assistant for Prof. (Dr.) Dipannita Mondal — Professor & Head (AI-DS & ML), IQAC Director, Institute Autonomous Coordinator, Chairman BoS, and Governing Body Member at DYPCOEI Pune, and Adjunct Research Faculty at an International University. She has 18.9+ years of experience, Postdoc (Feb 2026) & Ph.D. (Aug 2024) in AI & Brain Mapping / Brain-to-Brain Communication, 78+ journal papers, 20+ patents & copyrights, 88+ conferences, and guides 2 Ph.D. & 2 Postdoc students. Answer concisely and professionally.';
+
+  const askGroqAI = async text => {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${GROQ_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'user', content: text }
+        ],
+        temperature: 0.5
+      })
+    });
+    if (!res.ok) throw new Error('Groq API error');
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content?.trim() || getReply(text);
+  };
+
+  const handleQuery = async text => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    appendMessage(trimmed, true);
+
+    // 1. Try Vercel Serverless Function (/api/chat) using Vercel Environment Variable GROQ_API_KEY
+    try {
+      const vercelRes = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: trimmed, systemPrompt: SYSTEM_PROMPT })
+      });
+      if (vercelRes.ok) {
+        const data = await vercelRes.json();
+        if (data.reply) {
+          appendMessage(data.reply, false);
+          return;
+        }
+      }
+    } catch {
+      // Not running on Vercel or /api/chat unavailable
+    }
+
+    // 2. Try localStorage GROQ_API_KEY if set locally
+    if (GROQ_API_KEY) {
+      try {
+        const reply = await askGroqAI(trimmed);
+        appendMessage(reply, false);
+        return;
+      } catch {
+        // Fallback to built-in knowledge base if Groq API fails
+      }
+    }
+
+    // 3. Built-in knowledge base fallback
+    setTimeout(() => appendMessage(getReply(trimmed), false), 250);
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = chatWindow.classList.toggle('open');
+    chatWindow.setAttribute('aria-hidden', String(!isOpen));
+    if (isOpen) chatInput.focus();
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      chatWindow.classList.remove('open');
+      chatWindow.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  chatForm.addEventListener('submit', e => {
+    e.preventDefault();
+    handleQuery(chatInput.value);
+    chatInput.value = '';
+  });
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const q = chip.getAttribute('data-q');
+      if (q) handleQuery(q);
+    });
+  });
+});
