@@ -943,3 +943,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// Disable right-click and F12 DevTools shortcut
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if (e.key === 'F12' || e.keyCode === 123) {
+    e.preventDefault();
+  }
+});
