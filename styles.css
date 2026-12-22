@@ -2323,3 +2323,84 @@ body.multicolour-dark-theme {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Two-Row Desktop Header (Brand on Top, Nav Links Below)
+   ========================================================================== */
+@media (min-width: 769px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.42rem 1.25rem;
+  }
+
+  .brand-crest-box {
+    width: 36px;
+    height: 36px;
+  }
+
+  .crest-title {
+    font-size: 0.96rem;
+  }
+
+  .brand-link {
+    flex: none;
+    max-width: 100%;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  .crest-sub {
+    white-space: nowrap;
+    font-size: 0.69rem;
+  }
+
+  .executive-nav {
+    width: 100%;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-top: 0.28rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .nav-item {
+    font-size: 0.78rem;
+    padding: 0.28rem 0.62rem;
+  }
+
+  body.multicolour-dark-theme {
+    padding-top: 88px;
+  }
+}
+
+/* ==========================================================================
+   Executive Header Luxury Polish
+   ========================================================================== */
+.executive-header {
+  background: rgba(5, 8, 19, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.executive-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #a855f7, #f59e0b, #10b981, #f43f5e);
+  opacity: 0.65;
+}
+
+.nav-item.active {
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #ffffff;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
