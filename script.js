@@ -968,3 +968,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// Interactive Cursor Spotlight on Cards
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  document.querySelectorAll('.bento-card, .tablet-card, .laurel-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    }, { passive: true });
+  });
+});
