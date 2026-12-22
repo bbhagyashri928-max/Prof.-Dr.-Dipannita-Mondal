@@ -951,3 +951,20 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
   }
 });
+
+// Ensure mobile 3-line menu toggle works reliably
+document.addEventListener('DOMContentLoaded', () => {
+  const menuToggle = document.getElementById('menuToggle');
+  const executiveNav = document.getElementById('executiveNav');
+  if (!menuToggle || !executiveNav) return;
+
+  menuToggle.addEventListener('click', () => {
+    executiveNav.classList.toggle('open');
+  });
+
+  executiveNav.querySelectorAll('.nav-item').forEach(link => {
+    link.addEventListener('click', () => {
+      executiveNav.classList.remove('open');
+    });
+  });
+});

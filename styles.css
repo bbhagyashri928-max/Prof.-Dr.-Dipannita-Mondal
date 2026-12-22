@@ -2229,3 +2229,23 @@ body.multicolour-dark-theme {
     order: -1;
   }
 }
+
+/* Allow mobile dropdown menu to extend below fixed header */
+.executive-header {
+  overflow: visible !important;
+}
+
+@media (max-width: 768px) {
+  .executive-nav.open {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(6, 9, 19, 0.98);
+    padding: 1rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    z-index: 960;
+  }
+}
